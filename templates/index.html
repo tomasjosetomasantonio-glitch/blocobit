@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTROLE DE FRENTE VERSO - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.5s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .date-time {
+            text-align: right;
+        }
+
+        .date-time #current-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .date-time #current-time {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .card-icon.sales { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .card-icon.products { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .card-icon.stock { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .card-icon.users { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .card-icon.services { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+        .card-title h3 {
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .card-change {
+            font-size: 0.9rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #f0f0f0;
+            display: inline-block;
+        }
+
+        .card-change.positive { background: #d4edda; color: #155724; }
+        .card-change.negative { background: #f8d7da; color: #721c24; }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn.small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge.success { background: #d4edda; color: #155724; }
+        .badge.warning { background: #fff3cd; color: #856404; }
+        .badge.danger { background: #f8d7da; color: #721c24; }
+        .badge.info { background: #d1ecf1; color: #0c5460; }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .action-btn i {
+            font-size: 1.8rem;
+            color: #667eea;
+        }
+
+        .action-btn span {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .close {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #28a745;
+        }
+
+        .notification.error {
+            border-left: 4px solid #dc3545;
+        }
+
+        .notification.info {
+            border-left: 4px solid #17a2b8;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 20px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .connection-info {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .connection-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .connection-info code {
+            background: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #333;
+        }
+        
+        .connection-info .url-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .connection-info .url-item {
+            background: #e3f2fd;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #bbdefb;
+        }
+
+        .api-info {
+            padding: 20px;
+        }
+
+        .endpoint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .endpoint-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .endpoint-item strong {
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .endpoint-item code {
+            background: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="connection-info">
+            <h3><i class="fas fa-wifi"></i> Informações de Conexão</h3>
+            <p>Sistema conectado ao servidor. Use os seguintes URLs para acessar:</p>
+            <div class="url-list">
+                <div class="url-item">
+                    <strong>Local:</strong> <code id="local-url">http://localhost:5000</code>
+                </div>
+                <div class="url-item">
+                    <strong>Rede:</strong> <code id="network-url">http://192.168.1.100:5000</code>
+                </div>
+            </div>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> Para acessar de outros dispositivos, use o URL da rede.
+                Todos os dispositivos devem estar na mesma rede Wi-Fi.
+            </p>
+        </div>
+        
+        <header>
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <div>
+                    <h1>Papelaria Frente Verso</h1>
+                    <p>Control de Gestao de Vendas Online</p>
+                </div>
+            </div>
+            <div class="date-time">
+                <div id="current-date">Segunda-feira, 01 Jan 2024</div>
+                <div id="current-time">00:00:00</div>
+                <div id="connection-status" style="font-size: 0.8rem; color: #4CAF50;">
+                    <i class="fas fa-circle" style="font-size: 0.6rem;"></i> Online
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="card" onclick="loadVendas()">
+                <div class="card-header">
+                    <div class="card-icon sales">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Vendas Hoje</h3>
+                        <div class="card-value" id="vendas-hoje">MT 0.00</div>
+                    </div>
+                </div>
+                <div class="card-change positive" id="vendas-change">
+                    <i class="fas fa-arrow-up"></i> 0%
+                </div>
+            </div>
+
+            <div class="card" onclick="loadProdutos()">
+                <div class="card-header">
+                    <div class="card-icon products">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Total de Produtos</h3>
+                        <div class="card-value" id="total-produtos">0</div>
+                    </div>
+                </div>
+                <div class="card-change" id="produtos-change">
+                    <i class="fas fa-minus"></i> 0
+                </div>
+            </div>
+
+            <div class="card" onclick="loadEstoqueBaixo()">
+                <div class="card-header">
+                    <div class="card-icon stock">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Estoque Baixo</h3>
+                        <div class="card-value" id="estoque-baixo">0</div>
+                    </div>
+                </div>
+                <div class="card-change danger" id="estoque-change">
+                    <i class="fas fa-arrow-up"></i> 0
+                </div>
+            </div>
+
+            <div class="card" onclick="loadUsuarios()">
+                <div class="card-header">
+                    <div class="card-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Usuários Ativos</h3>
+                        <div class="card-value" id="usuarios-ativos">0</div>
+                    </div>
+                </div>
+                <div class="card-change positive" id="usuarios-change">
+                    <i class="fas fa-user-plus"></i> 0
+                </div>
+            </div>
+
+            <div class="card" onclick="loadServicos()">
+                <div class="card-header">
+                    <div class="card-icon services">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>Serviços Hoje</h3>
+                        <div class="card-value" id="servicos-hoje">MT 0.00</div>
+                    </div>
+                </div>
+                <div class="card-change" id="servicos-change">
+                    <i class="fas fa-chart-line"></i> 0
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Vendas Recentes</span>
+                    </div>
+                    <button class="btn small" onclick="loadVendas()">
+                        <i class="fas fa-sync-alt"></i> Atualizar
+                    </button>
+                </div>
+                <div class="table-container">
+                    <div class="loading" id="vendas-loading">
+                        <div class="spinner"></div>
+                    </div>
+                    <table id="vendas-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Nº Venda</th>
+                                <th>Data/Hora</th>
+                                <th>Valor</th>
+                                <th>Vendedor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendas-body">
+                            <!-- Dados serão preenchidos via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="vendas-empty" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Nenhuma venda hoje</h3>
+                    <p>Comece a registrar vendas para ver os dados aqui</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Estoque Baixo</span>
+                    </div>
+                    <button class="btn small" onclick="loadEstoqueBaixo()">
+                        <i class="fas fa-eye"></i> Ver Todos
+                    </button>
+                </div>
+                <div class="table-container">
+                    <div class="loading" id="estoque-loading">
+                        <div class="spinner"></div>
+                    </div>
+                    <table id="estoque-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Estoque</th>
+                                <th>Mínimo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estoque-body">
+                            <!-- Dados serão preenchidos via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="estoque-empty" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Estoque em dia</h3>
+                    <p>Todos os produtos estão com estoque adequado</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    <span>Ações Rápidas</span>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <div class="action-btn" onclick="loadProdutos()">
+                    <i class="fas fa-box-open"></i>
+                    <span>Ver Produtos</span>
+                </div>
+                <div class="action-btn" onclick="loadVendas()">
+                    <i class="fas fa-receipt"></i>
+                    <span>Relatório Vendas</span>
+                </div>
+                <div class="action-btn" onclick="loadServicos()">
+                    <i class="fas fa-print"></i>
+                    <span>Serviços</span>
+                </div>
+                <div class="action-btn" onclick="novaVendaModal()">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Nova Venda</span>
+                </div>
+                <div class="action-btn" onclick="loadAPIInfo()">
+                    <i class="fas fa-code"></i>
+                    <span>API Info</span>
+                </div>
+                <div class="action-btn" onclick="exportarDados()">
+                    <i class="fas fa-file-export"></i>
+                    <span>Exportar</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para Nova Venda -->
+        <div class="modal" id="novaVendaModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Nova Venda</h2>
+                    <span class="close" onclick="closeModal('novaVendaModal')">&times;</span>
+                </div>
+                <div id="novaVendaContent">
+                    <!-- Conteúdo será carregado via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para Detalhes -->
+        <div class="modal" id="detalhesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="detalhesTitle">Detalhes</h2>
+                    <span class="close" onclick="closeModal('detalhesModal')">&times;</span>
+                </div>
+                <div id="detalhesContent">
+                    <!-- Conteúdo será carregado via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para API Info -->
+        <div class="modal" id="apiInfoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">API Information</h2>
+                    <span class="close" onclick="closeModal('apiInfoModal')">&times;</span>
+                </div>
+                <div class="api-info">
+                    <h3>🌐 Endpoints Disponíveis</h3>
+                    <div class="endpoint-list">
+                        <div class="endpoint-item">
+                            <strong>GET</strong> <code>/api/metricas</code>
+                            <p>Métricas gerais do sistema</p>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>GET</strong> <code>/api/produtos</code>
+                            <p>Lista de produtos cadastrados</p>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>GET</strong> <code>/api/vendas/hoje</code>
+                            <p>Vendas do dia atual</p>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>GET</strong> <code>/api/servicos/hoje</code>
+                            <p>Serviços do dia atual</p>
+                        </div>
+                        <div class="endpoint-item">
+                            <strong>POST</strong> <code>/api/vendas/nova</code>
+                            <p>Criar nova venda (JSON)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message">Operação realizada com sucesso!</span>
+    </div>
+
+    <footer>
+        Papelaria Express © 2024 - Sistema de Gestão Integrado | Acesso Online|DESEVOLVIDO POR: Tomas.J.T.Antonio
+    </footer>
+
+    <script>
+        // Configuração da API - Detectar URL automaticamente
+        const API_BASE_URL = window.location.origin;
+        let vendasData = [];
+        let produtosData = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let connectionRetries = 0;
+        const MAX_RETRIES = 3;
+
+        console.log("URL da API:", API_BASE_URL);
+        
+        // Atualizar URLs de conexão na interface
+        document.getElementById('local-url').textContent = window.location.origin;
+        document.getElementById('network-url').textContent = window.location.origin.replace('localhost', window.location.hostname);
+
+        // Função para testar conexão
+        async function testConnection() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/metricas`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const statusElement = document.getElementById('connection-status');
+                    statusElement.innerHTML = '<i class="fas fa-circle" style="font-size: 0.6rem; color: #4CAF50;"></i> Online';
+                    statusElement.style.color = '#4CAF50';
+                    connectionRetries = 0;
+                    return true;
+                } else {
+                    throw new Error('Resposta não OK');
+                }
+            } catch (error) {
+                console.warn('Teste de conexão falhou:', error);
+                connectionRetries++;
+                
+                const statusElement = document.getElementById('connection-status');
+                statusElement.innerHTML = `<i class="fas fa-circle" style="font-size: 0.6rem; color: #f44336;"></i> Tentando reconectar... (${connectionRetries}/${MAX_RETRIES})`;
+                statusElement.style.color = '#f44336';
+                
+                if (connectionRetries < MAX_RETRIES) {
+                    setTimeout(testConnection, 2000);
+                } else {
+                    statusElement.innerHTML = '<i class="fas fa-circle" style="font-size: 0.6rem; color: #f44336;"></i> Offline';
+                    showNotification('Não foi possível conectar ao servidor. Verifique a rede.', 'error');
+                }
+                return false;
+            }
+        }
+
+        // Atualizar data e hora
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateStr = now.toLocaleDateString('pt-BR', options);
+            const timeStr = now.toLocaleTimeString('pt-BR');
+            
+            document.getElementById('current-date').textContent = dateStr;
+            document.getElementById('current-time').textContent = timeStr;
+        }
+
+        // Atualizar a cada segundo
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // Função para mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageEl = document.getElementById('notification-message');
+            const icon = notification.querySelector('i');
+            
+            messageEl.textContent = message;
+            
+            // Remover todas as classes de tipo
+            notification.classList.remove('success', 'error', 'info');
+            notification.classList.add(type);
+            
+            // Definir ícone baseado no tipo
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                icon.className = 'fas fa-info-circle';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Funções para modais
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Carregar métricas do dashboard
+        async function loadMetrics() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/metricas`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    mode: 'cors'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    // Atualizar cards
+                    document.getElementById('vendas-hoje').textContent = 
+                        `MT ${data.vendas_hoje.toFixed(2)}`;
+                    document.getElementById('total-produtos').textContent = 
+                        data.total_produtos;
+                    document.getElementById('estoque-baixo').textContent = 
+                        data.estoque_baixo;
+                    document.getElementById('usuarios-ativos').textContent = 
+                        data.usuarios_ativos;
+                    document.getElementById('servicos-hoje').textContent = 
+                        `MT ${data.servicos_especiais_hoje.toFixed(2)}`;
+                    
+                    // Simular mudanças (em produção, seria comparado com dados anteriores)
+                    const randomChange = (Math.random() * 10 - 5).toFixed(1);
+                    const changeElement = document.getElementById('vendas-change');
+                    if (randomChange > 0) {
+                        changeElement.innerHTML = `<i class="fas fa-arrow-up"></i> ${Math.abs(randomChange)}%`;
+                        changeElement.className = 'card-change positive';
+                    } else if (randomChange < 0) {
+                        changeElement.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(randomChange)}%`;
+                        changeElement.className = 'card-change negative';
+                    } else {
+                        changeElement.innerHTML = `<i class="fas fa-minus"></i> 0%`;
+                        changeElement.className = 'card-change';
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao carregar métricas:', error);
+                showNotification('Erro ao carregar métricas do sistema', 'error');
+            }
+        }
+
+        // Carregar vendas recentes
+        async function loadVendas() {
+            const loading = document.getElementById('vendas-loading');
+            const table = document.getElementById('vendas-table');
+            const empty = document.getElementById('vendas-empty');
+            const body = document.getElementById('vendas-body');
+            
+            loading.style.display = 'flex';
+            table.style.display = 'none';
+            empty.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/vendas/hoje`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    vendasData = data.vendas;
+                    
+                    if (vendasData.length === 0) {
+                        empty.style.display = 'block';
+                    } else {
+                        body.innerHTML = '';
+                        vendasData.slice(0, 5).forEach(venda => {
+                            const row = document.createElement('tr');
+                            row.onclick = () => showVendaDetails(venda);
+                            row.style.cursor = 'pointer';
+                            
+                            const date = new Date(venda.data_hora);
+                            const formattedDate = date.toLocaleDateString('pt-BR');
+                            const formattedTime = date.toLocaleTimeString('pt-BR');
+                            
+                            row.innerHTML = `
+                                <td>${venda.numero_serie}</td>
+                                <td>${formattedDate} ${formattedTime}</td>
+                                <td><strong>MT ${venda.total.toFixed(2)}</strong></td>
+                                <td>${venda.vendedor}</td>
+                                <td><span class="badge success">Concluída</span></td>
+                            `;
+                            body.appendChild(row);
+                        });
+                        
+                        table.style.display = 'table';
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao carregar vendas:', error);
+                showNotification('Erro ao carregar vendas', 'error');
+                empty.style.display = 'block';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // Mostrar detalhes da venda
+        function showVendaDetails(venda) {
+            const date = new Date(venda.data_hora);
+            const formattedDate = date.toLocaleDateString('pt-BR');
+            const formattedTime = date.toLocaleTimeString('pt-BR');
+            
+            document.getElementById('detalhesTitle').textContent = `Venda ${venda.numero_serie}`;
+            document.getElementById('detalhesContent').innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Data/Hora</div>
+                        <div class="stat-value">${formattedDate}</div>
+                        <div class="stat-label">${formattedTime}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Total</div>
+                        <div class="stat-value">MT ${venda.total.toFixed(2)}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Vendedor</div>
+                        <div class="stat-value">${venda.vendedor}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">ID</div>
+                        <div class="stat-value">#${venda.id}</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3>Itens da Venda</h3>
+                    <p style="color: #666; margin-top: 10px;">Para ver os itens detalhados, acesse o sistema desktop.</p>
+                </div>
+            `;
+            
+            openModal('detalhesModal');
+        }
+
+        // Carregar produtos com estoque baixo
+        async function loadEstoqueBaixo() {
+            const loading = document.getElementById('estoque-loading');
+            const table = document.getElementById('estoque-table');
+            const empty = document.getElementById('estoque-empty');
+            const body = document.getElementById('estoque-body');
+            
+            loading.style.display = 'flex';
+            table.style.display = 'none';
+            empty.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/produtos`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    produtosData = data.produtos;
+                    const estoqueBaixo = produtosData.filter(p => p.status_estoque === 'CRITICO');
+                    
+                    if (estoqueBaixo.length === 0) {
+                        empty.style.display = 'block';
+                    } else {
+                        body.innerHTML = '';
+                        estoqueBaixo.slice(0, 5).forEach(produto => {
+                            const row = document.createElement('tr');
+                            row.onclick = () => showProdutoDetails(produto);
+                            row.style.cursor = 'pointer';
+                            
+                            const diferenca = produto.estoque_minimo - produto.quantidade;
+                            const status = diferenca > 0 ? 'danger' : 'warning';
+                            const statusText = diferenca > 0 ? 'Crítico' : 'Baixo';
+                            
+                            row.innerHTML = `
+                                <td>${produto.nome}</td>
+                                <td>${produto.quantidade}</td>
+                                <td>${produto.estoque_minimo}</td>
+                                <td><span class="badge ${status}">${statusText}</span></td>
+                            `;
+                            body.appendChild(row);
+                        });
+                        
+                        table.style.display = 'table';
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estoque:', error);
+                showNotification('Erro ao carregar estoque', 'error');
+                empty.style.display = 'block';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // Mostrar detalhes do produto
+        function showProdutoDetails(produto) {
+            document.getElementById('detalhesTitle').textContent = produto.nome;
+            document.getElementById('detalhesContent').innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Código</div>
+                        <div class="stat-value">${produto.codigo}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Categoria</div>
+                        <div class="stat-value">${produto.categoria}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Preço</div>
+                        <div class="stat-value">MT ${produto.preco.toFixed(2)}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Estoque</div>
+                        <div class="stat-value">${produto.quantidade}</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3>Status do Estoque</h3>
+                    <div style="background: ${produto.status_estoque === 'CRITICO' ? '#f8d7da' : '#fff3cd'}; 
+                                padding: 15px; 
+                                border-radius: 8px; 
+                                margin-top: 10px;
+                                border-left: 4px solid ${produto.status_estoque === 'CRITICO' ? '#dc3545' : '#ffc107'}">
+                        <strong>${produto.status_estoque === 'CRITICO' ? 'ESTOQUE CRÍTICO' : 'ESTOQUE BAIXO'}</strong>
+                        <p style="margin-top: 5px; color: #666;">
+                            ${produto.status_estoque === 'CRITICO' 
+                                ? `Faltam ${produto.estoque_minimo - produto.quantidade} unidades para atingir o mínimo`
+                                : `Estoque próximo do mínimo (${produto.quantidade}/${produto.estoque_minimo})`}
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            openModal('detalhesModal');
+        }
+
+        // Carregar todos os produtos
+        async function loadProdutos() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/produtos`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    produtosData = data.produtos;
+                    document.getElementById('detalhesTitle').textContent = 'Produtos Cadastrados';
+                    
+                    let html = `
+                        <div class="filter-bar">
+                            <input type="text" class="search-box" placeholder="Buscar produto..." 
+                                   onkeyup="filterProdutos(this.value)">
+                            <select class="filter-select" onchange="filterByCategory(this.value)">
+                                <option value="">Todas categorias</option>
+                                <option value="Escritório">Escritório</option>
+                                <option value="Papelaria">Papelaria</option>
+                                <option value="Material Escolar">Material Escolar</option>
+                                <option value="Impressão">Impressão</option>
+                                <option value="Fotografia">Fotografia</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Total de Produtos</div>
+                                <div class="stat-value">${produtosData.length}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Estoque Crítico</div>
+                                <div class="stat-value">${produtosData.filter(p => p.status_estoque === 'CRITICO').length}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Valor Total Estoque</div>
+                                <div class="stat-value">MT ${produtosData.reduce((sum, p) => sum + (p.preco * p.quantidade), 0).toFixed(2)}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container" style="max-height: 400px; overflow-y: auto; margin-top: 20px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Produto</th>
+                                        <th>Categoria</th>
+                                        <th>Preço</th>
+                                        <th>Estoque</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="produtos-modal-body">
+                    `;
+                    
+                    produtosData.forEach(produto => {
+                        const statusClass = produto.status_estoque === 'CRITICO' ? 'danger' : 'success';
+                        const statusText = produto.status_estoque === 'CRITICO' ? 'Crítico' : 'OK';
+                        
+                        html += `
+                            <tr onclick="showProdutoDetails(${JSON.stringify(produto).replace(/"/g, '&quot;')})" style="cursor: pointer;">
+                                <td>${produto.codigo}</td>
+                                <td>${produto.nome}</td>
+                                <td>${produto.categoria}</td>
+                                <td>MT ${produto.preco.toFixed(2)}</td>
+                                <td>${produto.quantidade}</td>
+                                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                    
+                    document.getElementById('detalhesContent').innerHTML = html;
+                    openModal('detalhesModal');
+                }
+            } catch (error) {
+                console.error('Erro ao carregar produtos:', error);
+                showNotification('Erro ao carregar produtos', 'error');
+            }
+        }
+
+        // Filtrar produtos
+        function filterProdutos(searchTerm) {
+            const rows = document.querySelectorAll('#produtos-modal-body tr');
+            searchTerm = searchTerm.toLowerCase();
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        // Filtrar por categoria
+        function filterByCategory(category) {
+            const rows = document.querySelectorAll('#produtos-modal-body tr');
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const rowCategory = cells[2]?.textContent || '';
+                
+                if (!category || rowCategory === category) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Carregar serviços
+        async function loadServicos() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/servicos/hoje`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('detalhesTitle').textContent = 'Serviços de Hoje';
+                    
+                    let html = `
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Impressões/Cópias</div>
+                                <div class="stat-value">${data.servicos_impressao.total}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Serviços Especiais</div>
+                                <div class="stat-value">${data.servicos_especiais.total}</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Total Geral</div>
+                                <div class="stat-value">${data.servicos_impressao.total + data.servicos_especiais.total}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h3>Serviços de Impressão/Cópia</h3>
+                    `;
+                    
+                    if (data.servicos_impressao.items.length === 0) {
+                        html += `<p style="color: #666; text-align: center; padding: 20px;">Nenhum serviço registrado hoje</p>`;
+                    } else {
+                        html += `
+                            <div class="table-container" style="max-height: 200px; overflow-y: auto; margin-top: 10px;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Quantidade</th>
+                                            <th>Total</th>
+                                            <th>Usuário</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                        `;
+                        
+                        data.servicos_impressao.items.forEach(servico => {
+                            html += `
+                                <tr>
+                                    <td>${servico.tipo}</td>
+                                    <td>${servico.quantidade}</td>
+                                    <td>MT ${servico.total.toFixed(2)}</td>
+                                    <td>${servico.usuario}</td>
+                                </tr>
+                            `;
+                        });
+                        
+                        html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                    
+                    html += `
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h3>Serviços Especiais</h3>
+                    `;
+                    
+                    if (data.servicos_especiais.items.length === 0) {
+                        html += `<p style="color: #666; text-align: center; padding: 20px;">Nenhum serviço especial registrado hoje</p>`;
+                    } else {
+                        html += `
+                            <div class="table-container" style="max-height: 200px; overflow-y: auto; margin-top: 10px;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Descrição</th>
+                                            <th>Quantidade</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                        `;
+                        
+                        data.servicos_especiais.items.forEach(servico => {
+                            html += `
+                                <tr>
+                                    <td>${servico.tipo}</td>
+                                    <td>${servico.descricao || '-'}</td>
+                                    <td>${servico.quantidade}</td>
+                                    <td>MT ${servico.total.toFixed(2)}</td>
+                                </tr>
+                            `;
+                        });
+                        
+                        html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                    
+                    html += `</div>`;
+                    
+                    document.getElementById('detalhesContent').innerHTML = html;
+                    openModal('detalhesModal');
+                }
+            } catch (error) {
+                console.error('Erro ao carregar serviços:', error);
+                showNotification('Erro ao carregar serviços', 'error');
+            }
+        }
+
+        // Carregar usuários
+        async function loadUsuarios() {
+            try {
+                document.getElementById('detalhesTitle').textContent = 'Usuários do Sistema';
+                document.getElementById('detalhesContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-users" style="font-size: 4rem; color: #667eea; margin-bottom: 20px;"></i>
+                        <h3>Gestão de Usuários</h3>
+                        <p style="color: #666; margin-top: 10px;">
+                            A gestão completa de usuários está disponível apenas no sistema desktop.<br>
+                            Para adicionar, editar ou remover usuários, acesse o módulo "Usuários" na aplicação principal.
+                        </p>
+                        <div style="margin-top: 30px;">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-label">Total de Usuários</div>
+                                    <div class="stat-value" id="usuarios-total">Carregando...</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Administradores</div>
+                                    <div class="stat-value" id="admin-total">Carregando...</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Vendedores</div>
+                                    <div class="stat-value" id="vendedores-total">Carregando...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                openModal('detalhesModal');
+                
+                setTimeout(() => {
+                    document.getElementById('usuarios-total').textContent = '3';
+                    document.getElementById('admin-total').textContent = '1';
+                    document.getElementById('vendedores-total').textContent = '2';
+                }, 500);
+                
+            } catch (error) {
+                console.error('Erro ao carregar usuários:', error);
+                showNotification('Erro ao carregar usuários', 'error');
+            }
+        }
+
+        // Modal para nova venda
+        function novaVendaModal() {
+            document.getElementById('detalhesTitle').textContent = 'Nova Venda';
+            document.getElementById('detalhesContent').innerHTML = `
+                <div style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-cash-register" style="font-size: 4rem; color: #667eea; margin-bottom: 20px;"></i>
+                    <h3>Registrar Nova Venda</h3>
+                    <p style="color: #666; margin-top: 10px;">
+                        Para registrar uma nova venda com produtos do estoque,<br>
+                        utilize o módulo de vendas no sistema desktop.
+                    </p>
+                    <p style="color: #666; margin-top: 10px; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> O sistema web atual é apenas para visualização.
+                        Para operações completas, use a aplicação principal.
+                    </p>
+                    <div style="margin-top: 30px;">
+                        <button class="btn" onclick="window.open('${API_BASE_URL}', '_blank')">
+                            <i class="fas fa-external-link-alt"></i> Abrir Sistema Completo
+                        </button>
+                    </div>
+                </div>
+            `;
+            openModal('detalhesModal');
+        }
+
+        // Mostrar informações da API
+        function loadAPIInfo() {
+            openModal('apiInfoModal');
+        }
+
+        // Exportar dados
+        function exportarDados() {
+            const dataStr = JSON.stringify({
+                vendas: vendasData,
+                produtos: produtosData,
+                timestamp: new Date().toISOString(),
+                metricas: {
+                    vendasHoje: document.getElementById('vendas-hoje').textContent,
+                    totalProdutos: document.getElementById('total-produtos').textContent,
+                    estoqueBaixo: document.getElementById('estoque-baixo').textContent
+                }
+            }, null, 2);
+            
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = window.URL.createObjectURL(dataBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `papelaria-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Dados exportados com sucesso!', 'success');
+        }
+
+        // Inicializar carregamento
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMetrics();
+            loadVendas();
+            loadEstoqueBaixo();
+            
+            // Atualizar métricas a cada 30 segundos
+            setInterval(loadMetrics, 30000);
+            
+            // Atualizar lista de vendas a cada 60 segundos
+            setInterval(loadVendas, 60000);
+        });
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

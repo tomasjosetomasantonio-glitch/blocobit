@@ -1,0 +1,294 @@
+{
+  "data_backup": "2025-12-29",
+  "vendas": [
+    {
+      "numero_serie": "V20251228-0001",
+      "data_hora": "2025-12-28T13:55:37.525813",
+      "total": 100.0,
+      "valor_recebido": 100.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0002",
+      "data_hora": "2025-12-28T15:23:44.024617",
+      "total": 50.0,
+      "valor_recebido": 50.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0003",
+      "data_hora": "2025-12-28T15:25:16.953639",
+      "total": 100.0,
+      "valor_recebido": 200.0,
+      "troco": 100.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0004",
+      "data_hora": "2025-12-28T15:27:07.196605",
+      "total": 10.0,
+      "valor_recebido": 10.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0005",
+      "data_hora": "2025-12-28T20:37:02.128266",
+      "total": 100.0,
+      "valor_recebido": 100.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0006",
+      "data_hora": "2025-12-28T20:37:49.385043",
+      "total": 135.0,
+      "valor_recebido": 200.0,
+      "troco": 65.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0007",
+      "data_hora": "2025-12-28T20:38:39.684310",
+      "total": 175.0,
+      "valor_recebido": 200.0,
+      "troco": 25.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0008",
+      "data_hora": "2025-12-28T20:39:44.016580",
+      "total": 170.0,
+      "valor_recebido": 500.0,
+      "troco": 330.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0009",
+      "data_hora": "2025-12-28T20:40:38.621940",
+      "total": 250.0,
+      "valor_recebido": 300.0,
+      "troco": 50.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0010",
+      "data_hora": "2025-12-28T20:41:09.581089",
+      "total": 90.0,
+      "valor_recebido": 90.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0011",
+      "data_hora": "2025-12-28T20:41:58.388765",
+      "total": 150.0,
+      "valor_recebido": 150.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0012",
+      "data_hora": "2025-12-28T20:42:44.783545",
+      "total": 440.0,
+      "valor_recebido": 450.0,
+      "troco": 10.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0013",
+      "data_hora": "2025-12-28T20:43:10.316217",
+      "total": 10.0,
+      "valor_recebido": 10.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251228-0014",
+      "data_hora": "2025-12-28T20:44:19.653270",
+      "total": 10.0,
+      "valor_recebido": 10.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251229-0001",
+      "data_hora": "2025-12-29T09:41:27.163442",
+      "total": 30.0,
+      "valor_recebido": 30.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    },
+    {
+      "numero_serie": "V20251229-0002",
+      "data_hora": "2025-12-29T09:56:45.420955",
+      "total": 45.0,
+      "valor_recebido": 45.0,
+      "troco": 0.0,
+      "vendedor": "Jose Tomas"
+    }
+  ],
+  "servicos": [
+    {
+      "tipo": "copia",
+      "numero_ontem": 1000,
+      "numero_hoje": 1050,
+      "quantidade": 50,
+      "preco_unitario": 2.0,
+      "total": 100.0,
+      "data_hora": "",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "copia",
+      "numero_ontem": 1000,
+      "numero_hoje": 1050,
+      "quantidade": 50,
+      "preco_unitario": 2.0,
+      "total": 100.0,
+      "data_hora": "",
+      "usuario": "Jose Tomas"
+    }
+  ],
+  "servicos_especiais": [
+    {
+      "tipo": "fotografia",
+      "descricao": "Fotografia",
+      "quantidade": 1,
+      "preco_unitario": 100.0,
+      "total": 100.0,
+      "data_hora": "2025-12-28T15:23:44.075945",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "digitacao",
+      "descricao": "Digitacao",
+      "quantidade": 1,
+      "preco_unitario": 35.0,
+      "total": 35.0,
+      "data_hora": "2025-12-28T20:37:02.202786",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "fotografia",
+      "descricao": "Fotografia",
+      "quantidade": 1,
+      "preco_unitario": 100.0,
+      "total": 100.0,
+      "data_hora": "2025-12-28T20:37:02.202786",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "laminacao",
+      "descricao": "Laminacao",
+      "quantidade": 1,
+      "preco_unitario": 30.0,
+      "total": 30.0,
+      "data_hora": "2025-12-28T20:38:39.705836",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "digitacao",
+      "descricao": "Digitacao",
+      "quantidade": 4,
+      "preco_unitario": 35.0,
+      "total": 140.0,
+      "data_hora": "2025-12-28T20:38:39.705836",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "laminacao",
+      "descricao": "Laminacao",
+      "quantidade": 3,
+      "preco_unitario": 30.0,
+      "total": 90.0,
+      "data_hora": "2025-12-28T20:40:38.631547",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "digitacao",
+      "descricao": "Digitacao",
+      "quantidade": 4,
+      "preco_unitario": 35.0,
+      "total": 140.0,
+      "data_hora": "2025-12-28T20:41:58.422869",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "fotografia",
+      "descricao": "Fotografia",
+      "quantidade": 3,
+      "preco_unitario": 100.0,
+      "total": 300.0,
+      "data_hora": "2025-12-28T20:41:58.422869",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "encadernacao_6mm",
+      "descricao": "Argola 6mm",
+      "quantidade": 1,
+      "preco_unitario": 20.0,
+      "total": 20.0,
+      "data_hora": "2025-12-29T09:39:30.255384",
+      "usuario": "Jose Tomas"
+    },
+    {
+      "tipo": "encadernacao_10mm",
+      "descricao": "Argola 10mm",
+      "quantidade": 1,
+      "preco_unitario": 45.0,
+      "total": 45.0,
+      "data_hora": "2025-12-29T09:41:27.213678",
+      "usuario": "Jose Tomas"
+    }
+  ],
+  "produtos": [
+    {
+      "codigo": "00T",
+      "nome": "Boracha",
+      "categoria": "Material Escolar",
+      "preco": 10.0,
+      "quantidade": 4,
+      "estoque_minimo": 5,
+      "data_cadastro": "2025-12-28"
+    },
+    {
+      "codigo": "00H",
+      "nome": "Caderno Cap Dura  A5",
+      "categoria": "Material Escolar",
+      "preco": 50.0,
+      "quantidade": 4,
+      "estoque_minimo": 5,
+      "data_cadastro": "2025-12-28"
+    },
+    {
+      "codigo": "00M",
+      "nome": "Caneta Bick",
+      "categoria": "Material Escolar",
+      "preco": 15.0,
+      "quantidade": 5,
+      "estoque_minimo": 5,
+      "data_cadastro": "2025-12-28"
+    }
+  ],
+  "config_precos": {
+    "copia": 2.0,
+    "impressao": 5.0,
+    "encadernacao_6mm": 20.0,
+    "encadernacao_8mm": 35.0,
+    "encadernacao_10mm": 45.0,
+    "encadernacao_12mm": 55.0,
+    "encadernacao_14mm": 65.0,
+    "encadernacao_16mm": 80.0,
+    "encadernacao_18mm": 100.0,
+    "encadernacao_20mm": 120.0,
+    "encadernacao_22mm": 150.0,
+    "laminacao_bi": 50.0,
+    "laminacao_a4": 100.0,
+    "laminacao": 30.0,
+    "digitacao": 35.0,
+    "fotografia": 100.0
+  }
+}
